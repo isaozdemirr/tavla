@@ -220,7 +220,7 @@
 </head>
 <body class="flex flex-col justify-between">
 
-  <!-- ÜST BAR (z-40 ile durum şeridinin üstünde kalır) -->
+  <!-- ÜST BAR -->
   <header class="w-full max-w-2xl mx-auto px-3 pt-2 pb-1 flex items-center justify-between gap-2 z-40 relative">
     <div id="oppCard" class="relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-black/55 backdrop-blur-md transition-all">
       <div id="oppDisc" class="w-6 h-6 rounded-full checker-black relative shrink-0"><div class="checker-ring"></div></div>
@@ -265,17 +265,15 @@
     <div id="boardFrame" class="wood-frame w-full h-full max-h-[540px] rounded-2xl p-2 sm:p-3 flex items-stretch gap-1.5 sm:gap-2 relative">
       <div id="fxLayer" class="absolute inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
-      <!-- Sol Yarı Tahta (Sabit Üçgen SVG Arka Planlı) -->
+      <!-- Sol Yarı Tahta -->
       <div id="leftHalf" class="board-felt flex-1 rounded-xl relative overflow-hidden border border-black/50">
         <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 600 1000" preserveAspectRatio="none">
-          <!-- Üst 6 Sabit Üçgen -->
           <polygon points="6,0 94,0 50,430" fill="var(--point-rosewood)" />
           <polygon points="106,0 194,0 150,430" fill="var(--point-pearl)" />
           <polygon points="206,0 294,0 250,430" fill="var(--point-rosewood)" />
           <polygon points="306,0 394,0 350,430" fill="var(--point-pearl)" />
           <polygon points="406,0 494,0 450,430" fill="var(--point-rosewood)" />
           <polygon points="506,0 594,0 550,430" fill="var(--point-pearl)" />
-          <!-- Alt 6 Sabit Üçgen -->
           <polygon points="6,1000 94,1000 50,570" fill="var(--point-pearl)" />
           <polygon points="106,1000 194,1000 150,570" fill="var(--point-rosewood)" />
           <polygon points="206,1000 294,1000 250,570" fill="var(--point-pearl)" />
@@ -295,17 +293,15 @@
         <div class="brass-hinge w-6 h-2 rounded-sm"></div>
       </div>
 
-      <!-- Sağ Yarı Tahta (Sabit Üçgen SVG Arka Planlı) -->
+      <!-- Sağ Yarı Tahta -->
       <div id="rightHalf" class="board-felt flex-1 rounded-xl relative overflow-hidden border border-black/50">
         <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 600 1000" preserveAspectRatio="none">
-          <!-- Üst 6 Sabit Üçgen -->
           <polygon points="6,0 94,0 50,430" fill="var(--point-rosewood)" />
           <polygon points="106,0 194,0 150,430" fill="var(--point-pearl)" />
           <polygon points="206,0 294,0 250,430" fill="var(--point-rosewood)" />
           <polygon points="306,0 394,0 350,430" fill="var(--point-pearl)" />
           <polygon points="406,0 494,0 450,430" fill="var(--point-rosewood)" />
           <polygon points="506,0 594,0 550,430" fill="var(--point-pearl)" />
-          <!-- Alt 6 Sabit Üçgen -->
           <polygon points="6,1000 94,1000 50,570" fill="var(--point-pearl)" />
           <polygon points="106,1000 194,1000 150,570" fill="var(--point-rosewood)" />
           <polygon points="206,1000 294,1000 250,570" fill="var(--point-pearl)" />
@@ -347,7 +343,7 @@
       <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-white/10">
         <button onclick="sendChatOrReaction('❤️ Seni seviyorum!')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-semibold hover:bg-rose-500/35">❤️ Seni seviyorum</button>
         <button onclick="sendChatOrReaction('😘 Öptüm!')" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 text-xs font-semibold hover:bg-pink-500/35">😘 Öptüm</button>
-        <button onclick="sendChatOrReaction('😱 Düşeş mi o?!')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-semibold hover:bg-amber-500/35">😱 Düşeş mi o?!</button>
+        <button onclick="sendChatOrReaction('😱 Çift mi o?!')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-semibold hover:bg-amber-500/35">😱 Çift mi o?!</button>
         <button onclick="sendChatOrReaction('😭 Ya yapma bunu!')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-semibold hover:bg-sky-500/35">😭 Yapma!</button>
         <button onclick="sendChatOrReaction('🔥 Mars geliyor!')" class="shrink-0 px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-xs font-semibold hover:bg-orange-500/35">🔥 Mars geliyor</button>
         <button onclick="sendChatOrReaction('🍀 Şansına bak!')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold hover:bg-emerald-500/35">🍀 Şansına bak</button>
@@ -450,6 +446,7 @@
     };
 
     let selectedMyColor = 'white';
+    let myChosenColor = 'white';
 
     function renderColorPicker() {
       const box = document.getElementById('colorSwatches');
@@ -460,6 +457,7 @@
         btn.title = st.label;
         btn.onclick = () => {
           selectedMyColor = key;
+          myChosenColor = key;
           renderColorPicker();
         };
         const isSel = selectedMyColor === key;
@@ -604,18 +602,8 @@
       document.getElementById('die2Cube').style.transform = `rotateX(${extraX2}deg) rotateY(${extraY2}deg) ${FACE_ROTATIONS[d2]}`;
     }
 
-    function getTurkishDiceName(d1, d2) {
-      const a = Math.max(d1, d2), b = Math.min(d1, d2);
-      const map = {
-        '6-6': 'DÜŞEŞ! 🔥', '5-5': 'DÜBEŞ! ⚡', '4-4': 'DÖRT CİHAR! ✨',
-        '3-3': 'DÜSE! 🎯', '2-2': 'DÜBARA! 🎲', '1-1': 'HEP YEK! 💥',
-        '6-5': 'ŞEŞ-Ü BEŞ!', '6-4': 'ŞEŞ-Ü CİHAR!', '6-3': 'ŞEŞ-Ü SE!',
-        '6-2': 'ŞEŞ-Ü DÜ!', '6-1': 'ŞEŞ-Ü YEK!', '5-4': 'BEŞ DÖRT!',
-        '5-3': 'PENC-Ü SE!', '5-2': 'PENC-Ü DÜ!', '5-1': 'PENC-Ü YEK!',
-        '4-3': 'CİHAR-I SE!', '4-2': 'CİHAR-I DÜ!', '4-1': 'CİHAR-I YEK!',
-        '3-2': 'SEBA-İ DÜ!', '3-1': 'SE-YEK!', '2-1': 'YEK-İ DÜ!'
-      };
-      return map[`${a}-${b}`] || `${a} - ${b}`;
+    function formatDiceLabel(d1, d2) {
+      return d1 === d2 ? `${d1} - ${d2} Çift! 🎲` : `${d1} - ${d2}`;
     }
 
     function showDiceCallout(text) {
@@ -839,7 +827,7 @@
       turnSnapshot = cloneState(gameState);
 
       animateDice(d1, d2);
-      showDiceCallout(getTurkishDiceName(d1, d2));
+      showDiceCallout(formatDiceLabel(d1, d2));
 
       const legal = getLegalFirstMoves(gameState, gameState.turn);
       if (legal.length === 0) {
@@ -857,7 +845,7 @@
       const b = gameState.openingRolls.b;
       animateDice(w, b);
       if (w === b) {
-        showDiceCallout(`Berabere (${w}-${b})! Tekrar At!`);
+        showDiceCallout(`Berabere (${w} - ${b})! Tekrar At!`);
         gameState.openingRolls = { w: null, b: null };
         gameState.turn = 1;
       } else {
@@ -868,7 +856,7 @@
         gameState.phase = 'move';
         turnSnapshot = cloneState(gameState);
         const starterName = starter === 1 ? gameState.players.w.name : gameState.players.b.name;
-        showDiceCallout(`${starterName} Başlıyor! (${getTurkishDiceName(w, b)})`);
+        showDiceCallout(`${starterName} Başlıyor! (${w} - ${b})`);
       }
       broadcastState();
     }
@@ -1103,7 +1091,6 @@
         const owner = val > 0 ? 1 : -1;
         const st = getStyleForOwner(owner);
 
-        // Tüm pulları 5 sınırı olmadan sabit üçgen içine dinamik aralıkla yerleştir
         let step = discSize - 3;
         if (count > 1 && ((count - 1) * step + discSize > maxStackHeight)) {
           step = Math.max(6, (maxStackHeight - discSize) / (count - 1));
@@ -1143,7 +1130,6 @@
           col.appendChild(disc);
         }
 
-        // Geçerli hedef parlama halkası
         if (validTargets.has(pt)) {
           const ring = document.createElement('div');
           const targetOffset = 3 + Math.min(count, 6) * Math.min(step, discSize * 0.55);
@@ -1194,22 +1180,32 @@
       }
     }
 
+    function getDistinctFallbackColor(takenColor) {
+      const order = ['rose', 'black', 'sapphire', 'emerald', 'ruby', 'white'];
+      return order.find(c => c !== takenColor) || 'black';
+    }
+
     function connectMqtt(code, role, playerName, chosenColor) {
       roomCode = code;
       myRole = role;
+      myChosenColor = chosenColor || selectedMyColor;
       isLocalMode = false;
 
       if (role === 1) {
         gameState.players.w.name = playerName || 'İsa';
-        gameState.players.w.color = chosenColor || 'white';
+        gameState.players.w.color = myChosenColor;
         gameState.players.w.connected = true;
       } else {
         gameState.players.b.name = playerName || 'Zera';
-        gameState.players.b.color = chosenColor || 'black';
+        gameState.players.b.color = myChosenColor;
         gameState.players.b.connected = true;
       }
 
-      const topic = `bizim-tavla-live-v5/${roomCode}`;
+      const baseTopic = `bizim-tavla-live-v6/${roomCode}`;
+      const stateTopic = `${baseTopic}/state`;
+      const guestTopic = `${baseTopic}/guest`;
+      const eventTopic = `${baseTopic}/events`;
+
       mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
         clientId: 'tavla_' + clientId,
         clean: true,
@@ -1217,57 +1213,65 @@
       });
 
       mqttClient.on('connect', () => {
-        mqttClient.subscribe(topic);
+        mqttClient.subscribe([stateTopic, guestTopic, eventTopic]);
         if (myRole === -1) {
-          const sendJoin = () => {
-            if (!mqttClient || !mqttClient.connected) return;
-            mqttClient.publish(topic, JSON.stringify({
-              type: 'JOIN',
-              sender: clientId,
-              name: playerName || 'Zera',
-              color: chosenColor || 'black'
-            }));
-          };
-          sendJoin();
-          setTimeout(sendJoin, 1500);
+          mqttClient.publish(guestTopic, JSON.stringify({
+            sender: clientId,
+            name: playerName || 'Zera',
+            color: myChosenColor
+          }), { retain: true });
         } else {
           broadcastState();
         }
       });
 
-      mqttClient.on('message', (t, payload) => {
+      mqttClient.on('message', (topic, payload) => {
         try {
           const msg = JSON.parse(payload.toString());
           if (msg.sender === clientId) return;
 
-          if (msg.type === 'JOIN' && myRole === 1) {
-            gameState.players.b.name = msg.name;
+          if (topic === guestTopic && myRole === 1) {
+            const wasConnected = gameState.players.b.connected;
+            gameState.players.b.name = msg.name || 'Zera';
             let guestColor = msg.color || 'black';
             if (guestColor === gameState.players.w.color) {
-              guestColor = guestColor === 'black' ? 'white' : 'black';
+              guestColor = getDistinctFallbackColor(gameState.players.w.color);
             }
             gameState.players.b.color = guestColor;
             gameState.players.b.connected = true;
-            showSpeechBubble('oppBubble', `👋 ${msg.name} masaya oturdu!`);
-            playTone('msg');
+            if (!wasConnected) {
+              showSpeechBubble('oppBubble', `👋 ${gameState.players.b.name} masaya oturdu!`);
+              playTone('msg');
+            }
             broadcastState();
             renderAll();
-          } else if (msg.type === 'STATE') {
+          } else if (topic === stateTopic) {
             const prevDice = gameState.rolledDice.join(',');
-            gameState = msg.state;
-            if (myRole === -1) gameState.players.b.connected = true;
+            const incoming = msg.state;
+            if (myRole === 1) {
+              incoming.players.w.color = myChosenColor;
+            } else {
+              incoming.players.b.connected = true;
+              if (incoming.players.w.color === myChosenColor) {
+                myChosenColor = getDistinctFallbackColor(incoming.players.w.color);
+              }
+              incoming.players.b.color = myChosenColor;
+            }
+            gameState = incoming;
             const newDice = gameState.rolledDice.join(',');
             if (prevDice !== newDice && gameState.phase === 'move') {
               animateDice(gameState.rolledDice[0], gameState.rolledDice[1]);
-              showDiceCallout(getTurkishDiceName(gameState.rolledDice[0], gameState.rolledDice[1]));
+              showDiceCallout(formatDiceLabel(gameState.rolledDice[0], gameState.rolledDice[1]));
             }
             renderAll();
-          } else if (msg.type === 'CHAT') {
-            playTone('msg');
-            showSpeechBubble('oppBubble', msg.text);
-          } else if (msg.type === 'REMATCH') {
-            resetMatchBoard(true);
-            renderAll();
+          } else if (topic === eventTopic) {
+            if (msg.type === 'CHAT') {
+              playTone('msg');
+              showSpeechBubble('oppBubble', msg.text);
+            } else if (msg.type === 'REMATCH') {
+              resetMatchBoard(true);
+              renderAll();
+            }
           }
         } catch (e) {}
       });
@@ -1275,10 +1279,11 @@
 
     function broadcastState() {
       if (isLocalMode || !mqttClient || !mqttClient.connected) return;
+      if (myRole === 1) gameState.players.w.color = myChosenColor;
+      else gameState.players.b.color = myChosenColor;
       gameState.rev++;
-      const topic = `bizim-tavla-live-v5/${roomCode}`;
-      mqttClient.publish(topic, JSON.stringify({
-        type: 'STATE',
+      const stateTopic = `bizim-tavla-live-v6/${roomCode}/state`;
+      mqttClient.publish(stateTopic, JSON.stringify({
         sender: clientId,
         state: gameState
       }), { retain: true });
@@ -1292,8 +1297,9 @@
     function createRoom() {
       const name = document.getElementById('playerNameInput').value.trim() || 'İsa';
       const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+      myChosenColor = selectedMyColor;
       resetMatchBoard(false);
-      connectMqtt(code, 1, name, selectedMyColor);
+      connectMqtt(code, 1, name, myChosenColor);
 
       const url = getRoomShareUrl(code);
       window.history.replaceState({}, '', `?oda=${code}`);
@@ -1307,8 +1313,9 @@
     function joinDetectedRoom() {
       const name = document.getElementById('playerNameInput').value.trim() || 'Zera';
       const code = document.getElementById('detectedRoomCode').textContent.trim();
+      myChosenColor = selectedMyColor;
       resetMatchBoard(false);
-      connectMqtt(code, -1, name, selectedMyColor);
+      connectMqtt(code, -1, name, myChosenColor);
       closeLobbyModal();
       renderAll();
     }
@@ -1317,11 +1324,12 @@
       const name = document.getElementById('playerNameInput').value.trim() || 'Sen';
       isLocalMode = true;
       myRole = 1;
+      myChosenColor = selectedMyColor;
       resetMatchBoard(false);
       gameState.players.w.name = name;
-      gameState.players.w.color = selectedMyColor;
+      gameState.players.w.color = myChosenColor;
       gameState.players.b.name = 'Manita';
-      gameState.players.b.color = selectedMyColor === 'black' ? 'rose' : 'black';
+      gameState.players.b.color = getDistinctFallbackColor(myChosenColor);
       closeLobbyModal();
       renderAll();
     }
@@ -1365,8 +1373,8 @@
     function requestRematch() {
       resetMatchBoard(true);
       if (!isLocalMode && mqttClient && mqttClient.connected) {
-        const topic = `bizim-tavla-live-v5/${roomCode}`;
-        mqttClient.publish(topic, JSON.stringify({ type: 'REMATCH', sender: clientId }));
+        const eventTopic = `bizim-tavla-live-v6/${roomCode}/events`;
+        mqttClient.publish(eventTopic, JSON.stringify({ type: 'REMATCH', sender: clientId }));
         broadcastState();
       }
       renderAll();
@@ -1381,8 +1389,8 @@
       showSpeechBubble('meBubble', text);
       document.getElementById('chatDrawer').classList.add('hidden');
       if (!isLocalMode && mqttClient && mqttClient.connected) {
-        const topic = `bizim-tavla-live-v5/${roomCode}`;
-        mqttClient.publish(topic, JSON.stringify({ type: 'CHAT', sender: clientId, text }));
+        const eventTopic = `bizim-tavla-live-v6/${roomCode}/events`;
+        mqttClient.publish(eventTopic, JSON.stringify({ type: 'CHAT', sender: clientId, text }));
       }
     }
 
@@ -1426,6 +1434,7 @@
       const invitedRoom = params.get('oda');
       if (invitedRoom) {
         selectedMyColor = 'rose';
+        myChosenColor = 'rose';
         renderColorPicker();
         document.getElementById('detectedRoomCode').textContent = invitedRoom.toUpperCase();
         document.getElementById('defaultLobbyActions').classList.add('hidden');
