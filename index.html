@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" translate="no">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bizim Tavla — Bartın ❤️ Ankara</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -58,7 +59,7 @@
     }
     .wood-frame::before {
       content: ""; position: absolute; inset: 3px; border-radius: 13px;
-      border: 1px dashed rgba(212, 175, 55, 0.35); pointer-events: none;
+      border: 1px dashed rgba(212, 175, 55, 0.35); pointer-events: none; z-index: 5;
     }
     .board-felt {
       background:
@@ -66,6 +67,7 @@
         radial-gradient(circle at 75% 50%, rgba(255,255,255,0.22) 0%, transparent 65%),
         linear-gradient(180deg, var(--wood-inner) 0%, var(--wood-inner-dark) 100%);
       box-shadow: inset 0 0 12px rgba(0,0,0,0.85);
+      position: relative;
     }
     .center-bar {
       background: linear-gradient(90deg, #170b05 0%, var(--bar-wood) 50%, #170b05 100%);
@@ -76,16 +78,36 @@
       border: 1px solid #4f380b; box-shadow: 0 2px 4px rgba(0,0,0,0.7);
     }
 
-    /* 3D Pullar */
+    /* 6 Farklı 3D Pul Rengi */
     .checker-white {
       background: radial-gradient(circle at 32% 28%, #ffffff 0%, #faf3e6 48%, #e2cfa8 86%, #b89f72 100%);
       border: 1.5px solid #967c4e;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -2px 4px rgba(120, 95, 55, 0.5);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.98), inset 0 -2px 4px rgba(120, 95, 55, 0.5);
     }
     .checker-black {
       background: radial-gradient(circle at 32% 28%, #475569 0%, #1e293b 48%, #0f172a 86%, #020617 100%);
       border: 1.5px solid #d4af37;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.85);
+    }
+    .checker-ruby {
+      background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #dc2626 45%, #7f1d1d 86%, #450a0a 100%);
+      border: 1.5px solid #fde047;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.68), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+    }
+    .checker-emerald {
+      background: radial-gradient(circle at 32% 28%, #6ee7b7 0%, #059669 45%, #064e3b 86%, #022c22 100%);
+      border: 1.5px solid #fde047;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.68), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+    }
+    .checker-sapphire {
+      background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 45%, #1e3a8a 86%, #172554 100%);
+      border: 1.5px solid #f8fafc;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.68), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+    }
+    .checker-rose {
+      background: radial-gradient(circle at 32% 28%, #fbcfe8 0%, #ec4899 45%, #9d174d 86%, #500724 100%);
+      border: 1.5px solid #fff1f2;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.68), inset 0 2px 3px rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(0, 0, 0, 0.7);
     }
     .checker-ring {
       position: absolute; inset: 18%; border-radius: 9999px;
@@ -105,9 +127,9 @@
     }
     .checker-movable { animation: movablePulse 1.15s infinite ease-in-out; cursor: pointer; }
     .checker-selected {
-      transform: scale(1.18) translateY(-2px) !important;
+      transform: scale(1.18) !important;
       box-shadow: 0 0 0 3px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.98) !important;
-      z-index: 40 !important;
+      z-index: 45 !important;
     }
 
     /* Gerçek 3D Küp Zar */
@@ -151,7 +173,7 @@
       box-shadow: inset 0 1px 1px rgba(0,0,0,0.85); margin: auto;
     }
 
-    /* Efektler: Zar İsmi, Tahta Titremesi, Kıvılcım, Uçan Pul, Mesaj Balonu */
+    /* Efektler */
     @keyframes calloutPop {
       0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
       20% { opacity: 1; transform: translate(-50%, 0px) scale(1.1); }
@@ -188,29 +210,19 @@
     }
 
     @keyframes bubblePop {
-      0% { opacity: 0; transform: translateY(8px) scale(0.75); }
-      15% { opacity: 1; transform: translateY(0) scale(1.05); }
-      85% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-6px) scale(0.9); }
+      0% { opacity: 0; transform: translateY(-6px) scale(0.85); }
+      12% { opacity: 1; transform: translateY(0) scale(1.03); }
+      88% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-6px) scale(0.92); }
     }
-    .speech-bubble-anim { animation: bubblePop 4.2s ease-out forwards; }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-    }
-    .confetti-piece {
-      position: fixed; top: 0; width: 9px; height: 14px; z-index: 90; pointer-events: none;
-      animation: confettiFall 2.8s linear forwards;
-    }
+    .speech-bubble-anim { animation: bubblePop 5.2s ease-out forwards; }
   </style>
 </head>
 <body class="flex flex-col justify-between">
 
-  <!-- ÜST BAR -->
-  <header class="w-full max-w-2xl mx-auto px-3 pt-2 pb-1 flex items-center justify-between gap-2 z-20">
-    <!-- Rakip Kartı -->
-    <div id="oppCard" class="relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-black/45 backdrop-blur-md transition-all">
+  <!-- ÜST BAR (z-40 ile durum şeridinin üstünde kalır) -->
+  <header class="w-full max-w-2xl mx-auto px-3 pt-2 pb-1 flex items-center justify-between gap-2 z-40 relative">
+    <div id="oppCard" class="relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-black/55 backdrop-blur-md transition-all">
       <div id="oppDisc" class="w-6 h-6 rounded-full checker-black relative shrink-0"><div class="checker-ring"></div></div>
       <div class="leading-tight">
         <div class="flex items-center gap-1.5">
@@ -219,18 +231,16 @@
         </div>
         <div id="oppStatus" class="text-[10px] text-amber-200/65">Bağlantı bekleniyor...</div>
       </div>
-      <div id="oppBubble" class="hidden absolute left-2 top-full mt-1.5 px-3 py-1.5 rounded-2xl rounded-tl-none bg-amber-100 text-stone-900 text-xs font-bold shadow-xl border border-amber-400 whitespace-nowrap z-50"></div>
+      <div id="oppBubble" class="hidden absolute left-0 top-full mt-2 px-3.5 py-2 rounded-2xl rounded-tl-none bg-amber-100 text-stone-950 text-xs sm:text-sm font-extrabold shadow-2xl border-2 border-amber-400 max-w-[240px] break-words z-50"></div>
     </div>
 
-    <!-- Orta Bilgi & Tema -->
     <div class="flex items-center gap-1.5">
       <button id="themeBtn" onclick="toggleTheme()" title="Tema Değiştir" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs">🎨</button>
       <button id="soundBtn" onclick="toggleSound()" title="Ses Aç/Kapat" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs">🔊</button>
       <button id="inviteMiniBtn" onclick="openInviteModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-bold">🔗 Davet</button>
     </div>
 
-    <!-- Benim Kartım -->
-    <div id="meCard" class="relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-black/45 backdrop-blur-md transition-all">
+    <div id="meCard" class="relative flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-black/55 backdrop-blur-md transition-all">
       <div class="leading-tight text-right">
         <div class="flex items-center justify-end gap-1.5">
           <span id="meScore" class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">0</span>
@@ -239,12 +249,12 @@
         <div id="meStatus" class="text-[10px] text-emerald-300/85">Hazır</div>
       </div>
       <div id="meDisc" class="w-6 h-6 rounded-full checker-white relative shrink-0"><div class="checker-ring"></div></div>
-      <div id="meBubble" class="hidden absolute right-2 top-full mt-1.5 px-3 py-1.5 rounded-2xl rounded-tr-none bg-rose-500 text-white text-xs font-bold shadow-xl border border-rose-300 whitespace-nowrap z-50"></div>
+      <div id="meBubble" class="hidden absolute right-0 top-full mt-2 px-3.5 py-2 rounded-2xl rounded-tr-none bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-2xl border-2 border-rose-300 max-w-[240px] break-words z-50"></div>
     </div>
   </header>
 
   <!-- DURUM ŞERİDİ -->
-  <div class="w-full max-w-2xl mx-auto px-3 py-1 flex items-center justify-between gap-2 z-20">
+  <div class="w-full max-w-2xl mx-auto px-3 py-1 flex items-center justify-between gap-2 z-20 relative">
     <div id="turnBanner" class="flex-1 text-center py-1 px-3 rounded-full bg-black/50 border border-amber-500/30 text-xs sm:text-sm font-bold text-amber-200 truncate">
       Oda bekleniyor...
     </div>
@@ -253,38 +263,68 @@
   <!-- ANA TAVLA TAHTASI -->
   <main class="flex-1 w-full max-w-2xl mx-auto px-2 py-1 flex items-center justify-center relative overflow-hidden">
     <div id="boardFrame" class="wood-frame w-full h-full max-h-[540px] rounded-2xl p-2 sm:p-3 flex items-stretch gap-1.5 sm:gap-2 relative">
-
-      <!-- Zar İsmi & Kırma Efekt Katmanı -->
       <div id="fxLayer" class="absolute inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
-      <!-- Sol Yarı Tahta -->
-      <div id="leftHalf" class="board-felt flex-1 rounded-xl relative flex flex-col justify-between overflow-hidden border border-black/50">
-        <div id="topLeftRow" class="flex-1 flex items-stretch"></div>
-        <div id="bottomLeftRow" class="flex-1 flex items-stretch"></div>
+      <!-- Sol Yarı Tahta (Sabit Üçgen SVG Arka Planlı) -->
+      <div id="leftHalf" class="board-felt flex-1 rounded-xl relative overflow-hidden border border-black/50">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 600 1000" preserveAspectRatio="none">
+          <!-- Üst 6 Sabit Üçgen -->
+          <polygon points="6,0 94,0 50,430" fill="var(--point-rosewood)" />
+          <polygon points="106,0 194,0 150,430" fill="var(--point-pearl)" />
+          <polygon points="206,0 294,0 250,430" fill="var(--point-rosewood)" />
+          <polygon points="306,0 394,0 350,430" fill="var(--point-pearl)" />
+          <polygon points="406,0 494,0 450,430" fill="var(--point-rosewood)" />
+          <polygon points="506,0 594,0 550,430" fill="var(--point-pearl)" />
+          <!-- Alt 6 Sabit Üçgen -->
+          <polygon points="6,1000 94,1000 50,570" fill="var(--point-pearl)" />
+          <polygon points="106,1000 194,1000 150,570" fill="var(--point-rosewood)" />
+          <polygon points="206,1000 294,1000 250,570" fill="var(--point-pearl)" />
+          <polygon points="306,1000 394,1000 350,570" fill="var(--point-rosewood)" />
+          <polygon points="406,1000 494,1000 450,570" fill="var(--point-pearl)" />
+          <polygon points="506,1000 594,1000 550,570" fill="var(--point-rosewood)" />
+        </svg>
+        <div id="topLeftRow" class="absolute inset-x-0 top-0 h-1/2 flex items-stretch z-10 overflow-hidden"></div>
+        <div id="bottomLeftRow" class="absolute inset-x-0 bottom-0 h-1/2 flex items-stretch z-10 overflow-hidden"></div>
       </div>
 
-      <!-- Orta Bar (Kırık Pullar & Menteşeler) -->
-      <div class="center-bar w-9 sm:w-11 rounded-lg relative flex flex-col items-center justify-between py-3 border border-black/70">
+      <!-- Orta Bar -->
+      <div class="center-bar w-9 sm:w-11 rounded-lg relative flex flex-col items-center justify-between py-3 border border-black/70 z-10">
         <div class="brass-hinge w-6 h-2 rounded-sm"></div>
         <div id="oppBarSlot" class="flex flex-col items-center gap-0.5 min-h-[36px]"></div>
         <div id="meBarSlot" onclick="selectBarChecker()" class="flex flex-col items-center gap-0.5 min-h-[36px] cursor-pointer"></div>
         <div class="brass-hinge w-6 h-2 rounded-sm"></div>
       </div>
 
-      <!-- Sağ Yarı Tahta -->
-      <div id="rightHalf" class="board-felt flex-1 rounded-xl relative flex flex-col justify-between overflow-hidden border border-black/50">
-        <div id="topRightRow" class="flex-1 flex items-stretch"></div>
-        <div id="bottomRightRow" class="flex-1 flex items-stretch"></div>
+      <!-- Sağ Yarı Tahta (Sabit Üçgen SVG Arka Planlı) -->
+      <div id="rightHalf" class="board-felt flex-1 rounded-xl relative overflow-hidden border border-black/50">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 600 1000" preserveAspectRatio="none">
+          <!-- Üst 6 Sabit Üçgen -->
+          <polygon points="6,0 94,0 50,430" fill="var(--point-rosewood)" />
+          <polygon points="106,0 194,0 150,430" fill="var(--point-pearl)" />
+          <polygon points="206,0 294,0 250,430" fill="var(--point-rosewood)" />
+          <polygon points="306,0 394,0 350,430" fill="var(--point-pearl)" />
+          <polygon points="406,0 494,0 450,430" fill="var(--point-rosewood)" />
+          <polygon points="506,0 594,0 550,430" fill="var(--point-pearl)" />
+          <!-- Alt 6 Sabit Üçgen -->
+          <polygon points="6,1000 94,1000 50,570" fill="var(--point-pearl)" />
+          <polygon points="106,1000 194,1000 150,570" fill="var(--point-rosewood)" />
+          <polygon points="206,1000 294,1000 250,570" fill="var(--point-pearl)" />
+          <polygon points="306,1000 394,1000 350,570" fill="var(--point-rosewood)" />
+          <polygon points="406,1000 494,1000 450,570" fill="var(--point-pearl)" />
+          <polygon points="506,1000 594,1000 550,570" fill="var(--point-rosewood)" />
+        </svg>
+        <div id="topRightRow" class="absolute inset-x-0 top-0 h-1/2 flex items-stretch z-10 overflow-hidden"></div>
+        <div id="bottomRightRow" class="absolute inset-x-0 bottom-0 h-1/2 flex items-stretch z-10 overflow-hidden"></div>
       </div>
 
-      <!-- Sağ Kenar: Pul Toplama (Bear Off) Yuvası -->
-      <div class="w-8 sm:w-10 rounded-xl bg-black/45 border border-amber-500/30 flex flex-col justify-between p-1">
+      <!-- Pul Toplama Yuvası -->
+      <div class="w-8 sm:w-10 rounded-xl bg-black/45 border border-amber-500/30 flex flex-col justify-between p-1 z-10">
         <div id="oppOffTray" class="flex-1 flex flex-col items-center justify-start gap-0.5 pt-1 overflow-hidden" title="Rakip Toplanan"></div>
         <div class="h-px bg-amber-500/30 my-1"></div>
         <div id="meOffTray" onclick="tryBearOffSelected()" class="flex-1 flex flex-col-reverse items-center justify-start gap-0.5 pb-1 overflow-hidden rounded-lg transition-all" title="Pul Topla"></div>
       </div>
 
-      <!-- Tahta Üstü Zar & Kontroller -->
+      <!-- Zar Kontrolleri -->
       <div id="diceOverlay" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30">
         <div class="pointer-events-auto flex items-center gap-3 px-4 py-2 rounded-2xl bg-black/65 backdrop-blur-md border border-amber-400/40 shadow-2xl">
           <div id="die1Scene" onclick="handleRollClick()" class="dice-scene">
@@ -302,8 +342,7 @@
   </main>
 
   <!-- ALT KONTROL & TEK SEKME MESAJ/TEPKİ ÇUBUĞU -->
-  <footer class="w-full max-w-2xl mx-auto px-3 pb-3 pt-1 z-30 relative">
-    <!-- Açılır Mesaj & Tepki Çekmecesi -->
+  <footer class="w-full max-w-2xl mx-auto px-3 pb-3 pt-1 z-40 relative">
     <div id="chatDrawer" class="hidden mb-2 p-2.5 rounded-2xl bg-stone-950/95 border border-amber-500/40 shadow-2xl backdrop-blur-xl">
       <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-white/10">
         <button onclick="sendChatOrReaction('❤️ Seni seviyorum!')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-semibold hover:bg-rose-500/35">❤️ Seni seviyorum</button>
@@ -319,7 +358,6 @@
       </form>
     </div>
 
-    <!-- Alt Buton Satırı -->
     <div class="flex items-center justify-between gap-2">
       <button onclick="toggleChatDrawer()" class="flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-400/35 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 active:scale-98">
         💬 Mesaj & Tepki
@@ -333,7 +371,7 @@
     </div>
   </footer>
 
-  <!-- GİRİŞ / ODA BAĞLANTI MODALI -->
+  <!-- GİRİŞ / ODA & TAŞ RENGİ SEÇİM MODALI -->
   <div id="lobbyModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-6 bg-stone-900 border-2 border-amber-500/50 shadow-2xl text-center space-y-4">
       <div class="text-3xl">🎲❤️🎲</div>
@@ -345,7 +383,12 @@
         <input id="playerNameInput" type="text" maxlength="16" placeholder="Örn: İsa" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/40 text-sm text-white focus:outline-none focus:border-amber-400" />
       </div>
 
-      <!-- Normal Başlangıç Seçenekleri -->
+      <!-- Taş Rengi Seçici -->
+      <div id="colorPickerSection" class="text-left space-y-1.5">
+        <label class="text-[11px] font-bold text-amber-200/80 ml-1">Taş Rengini Seç</label>
+        <div id="colorSwatches" class="grid grid-cols-6 gap-2 p-2 rounded-2xl bg-black/45 border border-white/10"></div>
+      </div>
+
       <div id="defaultLobbyActions" class="space-y-2.5 pt-1">
         <button onclick="createRoom()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-stone-950 font-extrabold text-sm shadow-lg active:scale-98">
           🔗 Oyun Linki Oluştur
@@ -355,7 +398,6 @@
         </button>
       </div>
 
-      <!-- Davet Linki İle Gelindiyse -->
       <div id="joinLobbyActions" class="hidden space-y-2.5 pt-1">
         <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 font-semibold">
           ✨ Davet Bağlantısı Algılandı! Oda: <span id="detectedRoomCode" class="font-extrabold"></span>
@@ -365,7 +407,6 @@
         </button>
       </div>
 
-      <!-- Oda Oluşturulduktan Sonra Paylaşım Ekranı -->
       <div id="shareLobbyActions" class="hidden space-y-3 pt-1">
         <div class="p-3 rounded-2xl bg-black/60 border border-amber-400/40 space-y-1">
           <div class="text-[11px] text-amber-200/70">Oda Bağlantın Hazır!</div>
@@ -399,11 +440,43 @@
   </div>
 
   <script>
-    // --- SES EFEKTLERİ (WEB AUDIO API) ---
+    const CHECKER_STYLES = {
+      white: { label: 'Fildişi', cls: 'checker-white', text: 'text-stone-900', tray: 'bg-amber-100 border-amber-700' },
+      black: { label: 'Siyah', cls: 'checker-black', text: 'text-amber-300', tray: 'bg-slate-800 border-amber-400' },
+      ruby: { label: 'Yakut', cls: 'checker-ruby', text: 'text-amber-200', tray: 'bg-red-700 border-amber-300' },
+      emerald: { label: 'Zümrüt', cls: 'checker-emerald', text: 'text-amber-200', tray: 'bg-emerald-700 border-amber-300' },
+      sapphire: { label: 'Safir', cls: 'checker-sapphire', text: 'text-white', tray: 'bg-blue-700 border-white' },
+      rose: { label: 'Pembe', cls: 'checker-rose', text: 'text-white', tray: 'bg-pink-600 border-pink-200' }
+    };
+
+    let selectedMyColor = 'white';
+
+    function renderColorPicker() {
+      const box = document.getElementById('colorSwatches');
+      box.innerHTML = '';
+      Object.entries(CHECKER_STYLES).forEach(([key, st]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = st.label;
+        btn.onclick = () => {
+          selectedMyColor = key;
+          renderColorPicker();
+        };
+        const isSel = selectedMyColor === key;
+        btn.className = `flex flex-col items-center gap-1 p-1.5 rounded-xl border transition ${isSel ? 'border-amber-400 bg-amber-400/20 scale-105' : 'border-transparent hover:bg-white/5'}`;
+        btn.innerHTML = `
+          <div class="w-7 h-7 rounded-full ${st.cls} relative"><div class="checker-ring"></div></div>
+          <span class="text-[9px] font-bold text-amber-100/80">${st.label}</span>
+        `;
+        box.appendChild(btn);
+      });
+    }
+
     let soundEnabled = true;
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let audioCtx = null;
     function playTone(type) {
       if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
@@ -432,27 +505,24 @@
       }
     }
 
-    // --- OYUN DURUMU ---
-    // White = 1 (24 -> 1 yönünde hareket eder, evi 1..6)
-    // Black = -1 (1 -> 24 yönünde hareket eder, evi 19..24)
     const clientId = 'c_' + Math.random().toString(36).slice(2, 9);
     let mqttClient = null;
     let roomCode = '';
-    let myRole = 1; // 1 = White (Host), -1 = Black (Guest)
+    let myRole = 1;
     let isLocalMode = false;
 
     let gameState = {
-      points: Array(25).fill(0), // 1..24
+      points: Array(25).fill(0),
       bar: { w: 0, b: 0 },
       off: { w: 0, b: 0 },
-      turn: 1, // 1 veya -1
-      phase: 'opening', // 'opening' | 'roll' | 'move' | 'gameover'
+      turn: 1,
+      phase: 'opening',
       openingRolls: { w: null, b: null },
-      dice: [], // kalan zarlar örn [6, 6, 6, 6]
+      dice: [],
       rolledDice: [1, 1],
       players: {
-        w: { name: 'Oyuncu 1', score: 0, connected: false },
-        b: { name: 'Oyuncu 2', score: 0, connected: false }
+        w: { name: 'Oyuncu 1', score: 0, connected: false, color: 'white' },
+        b: { name: 'Oyuncu 2', score: 0, connected: false, color: 'black' }
       },
       winner: null,
       mars: false,
@@ -460,13 +530,11 @@
     };
 
     let turnSnapshot = null;
-    let selectedSource = null; // 'bar' veya 1..24
+    let selectedSource = null;
 
     function createInitialBoard() {
       const pts = Array(25).fill(0);
-      // White (+): 24'te 2, 13'te 5, 8'de 3, 6'da 5
       pts[24] = 2; pts[13] = 5; pts[8] = 3; pts[6] = 5;
-      // Black (-): 1'de 2, 12'de 5, 17'de 3, 19'da 5
       pts[1] = -2; pts[12] = -5; pts[17] = -3; pts[19] = -5;
       return pts;
     }
@@ -490,22 +558,13 @@
       document.getElementById('winModal').classList.add('hidden');
     }
 
-    // --- 3D ZAR OLUŞTURMA & DÖNDÜRME ---
     const PIP_LAYOUTS = {
-      1: [4],
-      2: [0, 8],
-      3: [0, 4, 8],
-      4: [0, 2, 6, 8],
-      5: [0, 2, 4, 6, 8],
-      6: [0, 2, 3, 5, 6, 8]
+      1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
     };
     const FACE_ROTATIONS = {
-      1: 'rotateX(0deg) rotateY(0deg)',
-      6: 'rotateX(0deg) rotateY(180deg)',
-      2: 'rotateX(0deg) rotateY(-90deg)',
-      5: 'rotateX(0deg) rotateY(90deg)',
-      3: 'rotateX(-90deg) rotateY(0deg)',
-      4: 'rotateX(90deg) rotateY(0deg)'
+      1: 'rotateX(0deg) rotateY(0deg)', 6: 'rotateX(0deg) rotateY(180deg)',
+      2: 'rotateX(0deg) rotateY(-90deg)', 5: 'rotateX(0deg) rotateY(90deg)',
+      3: 'rotateX(-90deg) rotateY(0deg)', 4: 'rotateX(90deg) rotateY(0deg)'
     };
 
     function buildDiceCubes() {
@@ -595,7 +654,6 @@
       }
     }
 
-    // --- TAVLA KURALLARI & HAMLE HESAPLAMA ---
     function canBearOff(state, player) {
       if (player === 1) {
         if (state.bar.w > 0) return false;
@@ -687,7 +745,6 @@
       return { next, hit };
     }
 
-    // Türk Tavlası Zorunluluk Kuralı: Maksimum zar kullanımı ve tek zar oynanabiliyorsa büyük zar zorunluluğu
     function getLegalFirstMoves(state, player) {
       const uniqueDice = [...new Set(state.dice)];
       let sequences = [];
@@ -731,7 +788,6 @@
       return validFirst;
     }
 
-    // --- KULLANICI ETKİLEŞİMİ ---
     function activePlayerRole() {
       return isLocalMode ? gameState.turn : myRole;
     }
@@ -831,7 +887,6 @@
       const p = activePlayerRole();
       const legal = getLegalFirstMoves(gameState, p);
 
-      // Eğer seçili bir kaynak varsa ve tıklanan yer geçerli hedefse hamleyi yap
       if (selectedSource !== null) {
         const match = legal.find(m => m.from === selectedSource && m.to === pt);
         if (match) {
@@ -840,7 +895,6 @@
         }
       }
 
-      // Kendi pulu olan haneye tıklandıysa seç (veya tek hamlesi varsa direkt oyna)
       const val = gameState.points[pt];
       const hasOwn = p === 1 ? val > 0 : val < 0;
       const barCount = p === 1 ? gameState.bar.w : gameState.bar.b;
@@ -872,7 +926,6 @@
       if (hit) triggerHitEffect();
       else playTone('move');
 
-      // Oyun bitti mi kontrol et
       if (gameState.off.w === 15 || gameState.off.b === 15) {
         const winner = gameState.off.w === 15 ? 1 : -1;
         const isMars = winner === 1 ? gameState.off.b === 0 : gameState.off.w === 0;
@@ -887,7 +940,6 @@
         return;
       }
 
-      // Kalan zar var mı ve hamle kalmadıysa turu otomatik tamamla
       const nextLegal = getLegalFirstMoves(gameState, p);
       if (gameState.dice.length > 0 && nextLegal.length === 0) {
         showDiceCallout('Kalan Zar Oynanamıyor');
@@ -926,25 +978,30 @@
       renderAll();
     }
 
-    // --- TAHTA ÇİZİMİ (PERSPEKTİFLİ) ---
+    function getStyleForOwner(owner) {
+      const key = owner === 1 ? (gameState.players.w.color || 'white') : (gameState.players.b.color || 'black');
+      return CHECKER_STYLES[key] || CHECKER_STYLES.white;
+    }
+
     function renderAll() {
       const viewRole = isLocalMode ? 1 : myRole;
       const me = viewRole === 1 ? gameState.players.w : gameState.players.b;
       const opp = viewRole === 1 ? gameState.players.b : gameState.players.w;
+      const meStyle = getStyleForOwner(viewRole);
+      const oppStyle = getStyleForOwner(-viewRole);
 
       document.getElementById('meName').textContent = me.name;
       document.getElementById('meScore').textContent = me.score;
       document.getElementById('oppName').textContent = opp.name;
       document.getElementById('oppScore').textContent = opp.score;
 
-      document.getElementById('meDisc').className = `w-6 h-6 rounded-full relative shrink-0 ${viewRole === 1 ? 'checker-white' : 'checker-black'}`;
-      document.getElementById('oppDisc').className = `w-6 h-6 rounded-full relative shrink-0 ${viewRole === 1 ? 'checker-black' : 'checker-white'}`;
+      document.getElementById('meDisc').className = `w-6 h-6 rounded-full relative shrink-0 ${meStyle.cls}`;
+      document.getElementById('oppDisc').className = `w-6 h-6 rounded-full relative shrink-0 ${oppStyle.cls}`;
 
       document.getElementById('oppStatus').textContent = isLocalMode
         ? 'Aynı cihaz'
         : (opp.connected ? '🟢 Çevrimiçi' : '🟡 Bekleniyor...');
 
-      // Durum şeridi & Zar butonları
       const banner = document.getElementById('turnBanner');
       const rollBtn = document.getElementById('rollBtn');
       const myTurn = isMyTurn();
@@ -967,7 +1024,6 @@
         rollBtn.textContent = `${gameState.rolledDice[0]} - ${gameState.rolledDice[1]}`;
       }
 
-      // Zar kullanıldı solukluğu
       const d1El = document.getElementById('die1Scene');
       const d2El = document.getElementById('die2Scene');
       if (gameState.phase === 'move') {
@@ -984,7 +1040,6 @@
         d2El.classList.remove('die-used');
       }
 
-      // Legal hamleleri bul
       const p = activePlayerRole();
       const legal = (gameState.phase === 'move' && myTurn) ? getLegalFirstMoves(gameState, p) : [];
       const movableSources = new Set(legal.map(m => m.from));
@@ -994,12 +1049,10 @@
           : []
       );
 
-      // Alt butonlar
       const hasMovedThisTurn = turnSnapshot && gameState.dice.length < turnSnapshot.dice.length;
       document.getElementById('undoBtn').disabled = !(gameState.phase === 'move' && myTurn && hasMovedThisTurn);
       document.getElementById('endTurnBtn').disabled = !(gameState.phase === 'move' && myTurn && legal.length === 0);
 
-      // Perspektife göre 4 çeyrek dilim (Her oyuncu kendi evini SAĞ ALTTA görür)
       const topLeftPts = viewRole === 1 ? [13,14,15,16,17,18] : [12,11,10,9,8,7];
       const topRightPts = viewRole === 1 ? [19,20,21,22,23,24] : [6,5,4,3,2,1];
       const botLeftPts = viewRole === 1 ? [12,11,10,9,8,7] : [13,14,15,16,17,18];
@@ -1010,19 +1063,16 @@
       renderQuarter('bottomLeftRow', botLeftPts, false, movableSources, validTargets);
       renderQuarter('bottomRightRow', botRightPts, false, movableSources, validTargets);
 
-      // Orta Bar Render
       const myBarCount = viewRole === 1 ? gameState.bar.w : gameState.bar.b;
       const oppBarCount = viewRole === 1 ? gameState.bar.b : gameState.bar.w;
       renderBar('meBarSlot', myBarCount, viewRole, movableSources.has('bar'), selectedSource === 'bar');
       renderBar('oppBarSlot', oppBarCount, -viewRole, false, false);
 
-      // Bear-Off Tepsileri
       const myOffCount = viewRole === 1 ? gameState.off.w : gameState.off.b;
       const oppOffCount = viewRole === 1 ? gameState.off.b : gameState.off.w;
       renderOffTray('meOffTray', myOffCount, viewRole, validTargets.has('off'));
       renderOffTray('oppOffTray', oppOffCount, -viewRole, false);
 
-      // Kazanma Modalı
       if (gameState.phase === 'gameover') {
         const winModal = document.getElementById('winModal');
         winModal.classList.remove('hidden');
@@ -1038,56 +1088,75 @@
     function renderQuarter(containerId, pts, isTop, movableSources, validTargets) {
       const container = document.getElementById(containerId);
       container.innerHTML = '';
-      pts.forEach((pt, idx) => {
+
+      const halfHeight = container.clientHeight || 210;
+      const discSize = window.innerWidth >= 640 ? 32 : 27;
+      const maxStackHeight = halfHeight * 0.88;
+
+      pts.forEach(pt => {
         const col = document.createElement('div');
         col.onclick = () => handlePointClick(pt);
-        col.className = `flex-1 h-full relative flex ${isTop ? 'flex-col justify-start pt-1' : 'flex-col-reverse justify-start pb-1'} items-center cursor-pointer`;
+        col.className = 'flex-1 h-full relative cursor-pointer';
 
-        // Üçgen SVG
-        const isDark = (pt % 2 === 1);
-        const fill = isDark ? 'var(--point-rosewood)' : 'var(--point-pearl)';
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 100 100');
-        svg.setAttribute('preserveAspectRatio', 'none');
-        svg.className = 'absolute inset-0 w-full h-[88%] pointer-events-none opacity-95 ' + (isTop ? '' : 'bottom-0 top-auto');
-        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-        poly.setAttribute('points', isTop ? '6,0 94,0 50,100' : '6,100 94,100 50,0');
-        poly.setAttribute('fill', fill);
-        svg.appendChild(poly);
-        col.appendChild(svg);
-
-        // Geçerli hedef parlama halkası
-        if (validTargets.has(pt)) {
-          const ring = document.createElement('div');
-          ring.className = `valid-target-glow w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-amber-300 bg-amber-400/25 z-20 ${isTop ? 'mt-1' : 'mb-1'}`;
-          col.appendChild(ring);
-        }
-
-        // Pullar
         const val = gameState.points[pt];
         const count = Math.abs(val);
         const owner = val > 0 ? 1 : -1;
-        const maxVisible = 5;
-        const shown = Math.min(count, maxVisible);
+        const st = getStyleForOwner(owner);
 
-        for (let i = 0; i < shown; i++) {
-          const isTopChecker = (i === shown - 1);
+        // Tüm pulları 5 sınırı olmadan sabit üçgen içine dinamik aralıkla yerleştir
+        let step = discSize - 3;
+        if (count > 1 && ((count - 1) * step + discSize > maxStackHeight)) {
+          step = Math.max(6, (maxStackHeight - discSize) / (count - 1));
+        }
+
+        for (let i = 0; i < count; i++) {
+          const isTopChecker = (i === count - 1);
+          const offsetPx = 3 + i * step;
           const disc = document.createElement('div');
-          disc.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full relative z-10 -my-1.5 transition-transform ${owner === 1 ? 'checker-white' : 'checker-black'}`;
+          disc.style.position = 'absolute';
+          disc.style.left = '50%';
+          disc.style.width = `${discSize}px`;
+          disc.style.height = `${discSize}px`;
+          disc.style.transform = 'translateX(-50%)';
+          disc.style.zIndex = 10 + i;
+          if (isTop) disc.style.top = `${offsetPx}px`;
+          else disc.style.bottom = `${offsetPx}px`;
+
+          disc.className = `rounded-full transition-shadow ${st.cls}`;
           if (isTopChecker && movableSources.has(pt)) disc.classList.add('checker-movable');
-          if (isTopChecker && selectedSource === pt) disc.classList.add('checker-selected');
+          if (isTopChecker && selectedSource === pt) {
+            disc.style.transform = 'translateX(-50%) scale(1.18)';
+            disc.style.boxShadow = '0 0 0 3px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.98)';
+            disc.style.zIndex = 45;
+          }
 
           const inner = document.createElement('div');
           inner.className = 'checker-ring';
           disc.appendChild(inner);
 
-          if (isTopChecker && count > maxVisible) {
+          if (isTopChecker && count >= 6) {
             const lbl = document.createElement('span');
-            lbl.className = `absolute inset-0 flex items-center justify-center text-[11px] font-extrabold ${owner === 1 ? 'text-stone-900' : 'text-amber-300'}`;
+            lbl.className = `absolute inset-0 flex items-center justify-center text-[10px] font-extrabold ${st.text}`;
             lbl.textContent = count;
             disc.appendChild(lbl);
           }
           col.appendChild(disc);
+        }
+
+        // Geçerli hedef parlama halkası
+        if (validTargets.has(pt)) {
+          const ring = document.createElement('div');
+          const targetOffset = 3 + Math.min(count, 6) * Math.min(step, discSize * 0.55);
+          ring.style.position = 'absolute';
+          ring.style.left = '50%';
+          ring.style.width = `${discSize}px`;
+          ring.style.height = `${discSize}px`;
+          ring.style.marginLeft = `-${discSize / 2}px`;
+          ring.style.zIndex = 35;
+          if (isTop) ring.style.top = `${targetOffset}px`;
+          else ring.style.bottom = `${targetOffset}px`;
+          ring.className = 'valid-target-glow rounded-full border-2 border-amber-300 bg-amber-400/30 pointer-events-none';
+          col.appendChild(ring);
         }
 
         container.appendChild(col);
@@ -1098,13 +1167,14 @@
       const slot = document.getElementById(slotId);
       slot.innerHTML = '';
       if (count <= 0) return;
+      const st = getStyleForOwner(owner);
       const disc = document.createElement('div');
-      disc.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full relative flex items-center justify-center ${owner === 1 ? 'checker-white' : 'checker-black'}`;
+      disc.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full relative flex items-center justify-center ${st.cls}`;
       if (isMovable) disc.classList.add('checker-movable');
       if (isSelected) disc.classList.add('checker-selected');
       if (count > 1) {
         const span = document.createElement('span');
-        span.className = `text-xs font-extrabold ${owner === 1 ? 'text-stone-900' : 'text-amber-300'}`;
+        span.className = `text-xs font-extrabold ${st.text}`;
         span.textContent = count;
         disc.appendChild(span);
       }
@@ -1114,30 +1184,32 @@
     function renderOffTray(trayId, count, owner, isValidTarget) {
       const tray = document.getElementById(trayId);
       tray.innerHTML = '';
+      const st = getStyleForOwner(owner);
       tray.classList.toggle('valid-target-glow', isValidTarget);
       tray.classList.toggle('bg-amber-400/20', isValidTarget);
       for (let i = 0; i < count; i++) {
         const chip = document.createElement('div');
-        chip.className = `w-full h-2 rounded-sm border ${owner === 1 ? 'bg-amber-100 border-amber-700' : 'bg-slate-800 border-amber-400'}`;
+        chip.className = `w-full h-2 rounded-sm border ${st.tray}`;
         tray.appendChild(chip);
       }
     }
 
-    // --- ONLINE BAĞLANTI (MQTT OVER SECURE WEBSOCKETS - ZERO CONFIG) ---
-    function connectMqtt(code, role, playerName) {
+    function connectMqtt(code, role, playerName, chosenColor) {
       roomCode = code;
       myRole = role;
       isLocalMode = false;
 
       if (role === 1) {
         gameState.players.w.name = playerName || 'İsa';
+        gameState.players.w.color = chosenColor || 'white';
         gameState.players.w.connected = true;
       } else {
-        gameState.players.b.name = playerName || 'Sevgilim';
+        gameState.players.b.name = playerName || 'Zera';
+        gameState.players.b.color = chosenColor || 'black';
         gameState.players.b.connected = true;
       }
 
-      const topic = `bizim-tavla-live-v4/${roomCode}`;
+      const topic = `bizim-tavla-live-v5/${roomCode}`;
       mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
         clientId: 'tavla_' + clientId,
         clean: true,
@@ -1147,11 +1219,17 @@
       mqttClient.on('connect', () => {
         mqttClient.subscribe(topic);
         if (myRole === -1) {
-          mqttClient.publish(topic, JSON.stringify({
-            type: 'JOIN',
-            sender: clientId,
-            name: playerName || 'Sevgilim'
-          }));
+          const sendJoin = () => {
+            if (!mqttClient || !mqttClient.connected) return;
+            mqttClient.publish(topic, JSON.stringify({
+              type: 'JOIN',
+              sender: clientId,
+              name: playerName || 'Zera',
+              color: chosenColor || 'black'
+            }));
+          };
+          sendJoin();
+          setTimeout(sendJoin, 1500);
         } else {
           broadcastState();
         }
@@ -1164,6 +1242,11 @@
 
           if (msg.type === 'JOIN' && myRole === 1) {
             gameState.players.b.name = msg.name;
+            let guestColor = msg.color || 'black';
+            if (guestColor === gameState.players.w.color) {
+              guestColor = guestColor === 'black' ? 'white' : 'black';
+            }
+            gameState.players.b.color = guestColor;
             gameState.players.b.connected = true;
             showSpeechBubble('oppBubble', `👋 ${msg.name} masaya oturdu!`);
             playTone('msg');
@@ -1193,7 +1276,7 @@
     function broadcastState() {
       if (isLocalMode || !mqttClient || !mqttClient.connected) return;
       gameState.rev++;
-      const topic = `bizim-tavla-live-v4/${roomCode}`;
+      const topic = `bizim-tavla-live-v5/${roomCode}`;
       mqttClient.publish(topic, JSON.stringify({
         type: 'STATE',
         sender: clientId,
@@ -1201,7 +1284,6 @@
       }), { retain: true });
     }
 
-    // --- ODA OLUŞTURMA & DAVET LİNKİ ---
     function getRoomShareUrl(code) {
       const base = window.location.href.split('?')[0].split('#')[0];
       return `${base}?oda=${code}`;
@@ -1211,21 +1293,22 @@
       const name = document.getElementById('playerNameInput').value.trim() || 'İsa';
       const code = Math.random().toString(36).substring(2, 6).toUpperCase();
       resetMatchBoard(false);
-      connectMqtt(code, 1, name);
+      connectMqtt(code, 1, name, selectedMyColor);
 
       const url = getRoomShareUrl(code);
       window.history.replaceState({}, '', `?oda=${code}`);
       document.getElementById('shareUrlPreview').textContent = url;
       document.getElementById('defaultLobbyActions').classList.add('hidden');
+      document.getElementById('colorPickerSection').classList.add('hidden');
       document.getElementById('shareLobbyActions').classList.remove('hidden');
       renderAll();
     }
 
     function joinDetectedRoom() {
-      const name = document.getElementById('playerNameInput').value.trim() || 'Sevgilim';
+      const name = document.getElementById('playerNameInput').value.trim() || 'Zera';
       const code = document.getElementById('detectedRoomCode').textContent.trim();
       resetMatchBoard(false);
-      connectMqtt(code, -1, name);
+      connectMqtt(code, -1, name, selectedMyColor);
       closeLobbyModal();
       renderAll();
     }
@@ -1236,7 +1319,9 @@
       myRole = 1;
       resetMatchBoard(false);
       gameState.players.w.name = name;
+      gameState.players.w.color = selectedMyColor;
       gameState.players.b.name = 'Manita';
+      gameState.players.b.color = selectedMyColor === 'black' ? 'rose' : 'black';
       closeLobbyModal();
       renderAll();
     }
@@ -1268,6 +1353,7 @@
       document.getElementById('shareUrlPreview').textContent = getRoomShareUrl(roomCode);
       document.getElementById('defaultLobbyActions').classList.add('hidden');
       document.getElementById('joinLobbyActions').classList.add('hidden');
+      document.getElementById('colorPickerSection').classList.add('hidden');
       document.getElementById('shareLobbyActions').classList.remove('hidden');
       document.getElementById('lobbyModal').classList.remove('hidden');
     }
@@ -1279,14 +1365,13 @@
     function requestRematch() {
       resetMatchBoard(true);
       if (!isLocalMode && mqttClient && mqttClient.connected) {
-        const topic = `bizim-tavla-live-v4/${roomCode}`;
+        const topic = `bizim-tavla-live-v5/${roomCode}`;
         mqttClient.publish(topic, JSON.stringify({ type: 'REMATCH', sender: clientId }));
         broadcastState();
       }
       renderAll();
     }
 
-    // --- TEK SEKME MESAJ & TEPKİ ÇEKMECESİ ---
     function toggleChatDrawer() {
       document.getElementById('chatDrawer').classList.toggle('hidden');
     }
@@ -1296,7 +1381,7 @@
       showSpeechBubble('meBubble', text);
       document.getElementById('chatDrawer').classList.add('hidden');
       if (!isLocalMode && mqttClient && mqttClient.connected) {
-        const topic = `bizim-tavla-live-v4/${roomCode}`;
+        const topic = `bizim-tavla-live-v5/${roomCode}`;
         mqttClient.publish(topic, JSON.stringify({ type: 'CHAT', sender: clientId, text }));
       }
     }
@@ -1317,7 +1402,7 @@
       void el.offsetWidth;
       el.classList.add('speech-bubble-anim');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 4200);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 5200);
     }
 
     function toggleTheme() {
@@ -1329,8 +1414,10 @@
       document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
     }
 
-    // --- BAŞLANGIÇ KONTROLÜ ---
+    window.addEventListener('resize', () => renderAll());
+
     window.addEventListener('DOMContentLoaded', () => {
+      renderColorPicker();
       buildDiceCubes();
       resetMatchBoard(false);
       renderAll();
@@ -1338,6 +1425,8 @@
       const params = new URLSearchParams(window.location.search);
       const invitedRoom = params.get('oda');
       if (invitedRoom) {
+        selectedMyColor = 'rose';
+        renderColorPicker();
         document.getElementById('detectedRoomCode').textContent = invitedRoom.toUpperCase();
         document.getElementById('defaultLobbyActions').classList.add('hidden');
         document.getElementById('joinLobbyActions').classList.remove('hidden');
